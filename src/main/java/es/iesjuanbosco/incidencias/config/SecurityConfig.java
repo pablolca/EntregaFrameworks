@@ -46,6 +46,8 @@ public class SecurityConfig {
 
                 // Permisos por ruta y método HTTP
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/", "/index.html", "/css/**", "/js/**").permitAll()      // archivos del frontend
+                        .requestMatchers("/error").permitAll()                                     // página de error de Spring (404, 405...)
                         .requestMatchers("/auth/**").permitAll()                                   // login y registro públicos
                         .requestMatchers("/usuarios/**").hasRole("ADMIN")                          // gestión de usuarios y roles
                         .requestMatchers(HttpMethod.DELETE, "/incidencias/**").hasRole("ADMIN")    // eliminar incidencias
